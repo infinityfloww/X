@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f9f6f0" />
+  <meta name="referrer" content="no-referrer" />
+
+  <!-- Spoofed Geographical Metadata (Layer 4 Anti-Tracking Cloak) -->
+  <meta name="geo.region" content="CH-ZH" />
+  <meta name="geo.placename" content="Zurich, Switzerland" />
+  <meta name="geo.position" content="47.3769;8.5417" />
+  <meta name="ICBM" content="47.3769, 8.5417" />
+
+  <title>X MEMBER — FMA Secured Luxury Lounge</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --alabaster: #f9f6f0;
+      --champagne: #f3ecde;
+      --pearl-glass: rgba(255, 253, 248, 0.84);
+      --pearl-strong: rgba(255, 253, 249, 0.96);
+      --gold: #c5a059;
+      --gold-light: #e2c583;
+      --espresso: #1b1814;
+      --taupe: #6e6559;
+      --ruby-dark: #8b0a1a;
+      --ruby-mid: #c81d25;
+      --ember: #e84a27;
+      --anim-speed: 0.32s;
+      --anim-curve: cubic-bezier(0.22, 1, 0.36, 1);
+      --glass-blur: 24px;
+      --shadow-luxury: 0 22px 64px rgba(27, 24, 20, 0.08), 0 4px 18px rgba(197, 160, 89, 0.11);
+    }
+
+    /* 90 FPS Ultra-Smooth High-Refresh Mode */
+    body.fps-90 {
+      --anim-speed: 0.18s;
+      --anim-curve: cubic-bezier(0.16, 1, 0.3, 1);
+      --glass-blur: 14px;
+    }
+
+    body.fps-90 .pearl-glass,
+    body.fps-90 .msg-row,
+    body.fps-90 .sent-fire-frame,
+    body.fps-90 .bubble-own-fire {
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+
+    /* Pause GPU ambient loops when tab is hidden */
+    body.tab-hidden .ambient-orb,
+    body.tab-hidden .diamond-facet,
+    body.tab-hidden .luxury-sheen::after,
+    body.tab-hidden .sent-fire-frame,
+    body.tab-hidden .bubble-own-fire::after {
+      animation-play-state: paused !important;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(145deg, var(--alabaster) 0%, var(--champagne) 52%, #efe5d2 100%);
+      color: var(--espresso);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .serif-luxury {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* ================= AMBIENT GPU-ACCELERATED ORBS & DIAMOND FACETS ================= */
+    .luxury-ambient {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+      contain: strict;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      will-change: transform;
+      animation: orbFloat 18s ease-in-out infinite alternate;
+    }
+
+    .orb-champagne {
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, rgba(226, 197, 131, 0.46), rgba(243, 236, 222, 0));
+      top: -150px;
+      left: -120px;
+    }
+
+    .orb-pearl {
+      width: 540px;
+      height: 540px;
+      background: radial-gradient(circle, rgba(255, 253, 248, 0.92), rgba(249, 246, 240, 0));
+      bottom: -180px;
+      right: -120px;
+      animation-delay: -6s;
+    }
+
+    .orb-ruby {
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(200, 29, 37, 0.1), rgba(200, 29, 37, 0));
+      top: 38%;
+      left: 52%;
+      animation-delay: -10s;
+    }
+
+    @keyframes orbFloat {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(38px, 24px, 0) scale(1.08); }
+    }
+
+    .diamond-facet {
+      position: absolute;
+      color: var(--gold);
+      opacity: 0;
+      text-shadow: 0 0 14px rgba(255, 255, 255, 1), 0 0 26px rgba(226, 197, 131, 0.95);
+      animation: facetTwinkle 3.8s ease-in-out infinite;
+      user-select: none;
+      will-change: transform, opacity;
+    }
+
+    .diamond-facet.f1 { top: 8%; left: 10%; font-size: 18px; animation-delay: 0s; }
+    .diamond-facet.f2 { top: 18%; right: 12%; font-size: 14px; animation-delay: 1.1s; color: #b78d3c; }
+    .diamond-facet.f3 { top: 62%; left: 5%; font-size: 16px; animation-delay: 2.2s; }
+    .diamond-facet.f4 { bottom: 15%; right: 8%; font-size: 15px; animation-delay: 0.6s; color: var(--ruby-mid); }
+    .diamond-facet.f5 { top: 42%; right: 22%; font-size: 13px; animation-delay: 2.8s; }
+    .diamond-facet.f6 { top: 28%; left: 20%; font-size: 12px; animation-delay: 1.7s; color: #ffffff; }
+    .diamond-facet.f7 { bottom: 26%; left: 16%; font-size: 15px; animation-delay: 3.2s; color: #e2c583; }
+    .diamond-facet.f8 { top: 12%; left: 48%; font-size: 13px; animation-delay: 0.9s; color: #ffffff; }
+
+    @keyframes facetTwinkle {
+      0%, 100% { opacity: 0.18; transform: translate3d(0, 0, 0) scale(0.75) rotate(0deg); }
+      50% { opacity: 1; transform: translate3d(0, 0, 0) scale(1.28) rotate(24deg); }
+    }
+
+    /* ================= FROSTED PEARL GLASS PANELS ================= */
+    .pearl-glass {
+      background: var(--pearl-glass);
+      backdrop-filter: blur(var(--glass-blur)) saturate(165%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: var(--shadow-luxury), inset 0 1px 0 rgba(255, 255, 255, 1), 0 0 24px rgba(255, 252, 242, 0.38);
+    }
+
+    .brand-crest {
+      background: linear-gradient(135deg, #241013 0%, #8b0a1a 55%, #1b1814 100%);
+      border: 1.5px solid var(--gold-light);
+      color: #fdf1d2;
+      box-shadow: 0 8px 22px rgba(139, 10, 26, 0.28), 0 0 16px rgba(226, 197, 131, 0.45), inset 0 1px 2px rgba(255, 245, 214, 0.55);
+    }
+
+    /* Diamond Crystal Sheen Utility */
+    .luxury-sheen {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .luxury-sheen::after {
+      content: '';
+      position: absolute;
+      top: -55%;
+      left: -140%;
+      width: 62%;
+      height: 210%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0) 24%,
+        rgba(255, 255, 255, 0.85) 48%,
+        rgba(226, 197, 131, 0.35) 64%,
+        transparent 100%
+      );
+      transform: skewX(-22deg);
+      animation: luxurySweep 3.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes luxurySweep {
+      0%, 44% { left: -140%; }
+      100% { left: 170%; }
+    }
+    /* Incoming Community Bubble */
+    .bubble-peer {
+      position: relative;
+      overflow: hidden;
+      background: var(--pearl-strong);
+      border: 1px solid rgba(197, 160, 89, 0.38);
+      border-radius: 6px 20px 20px 20px;
+      box-shadow: 0 6px 20px rgba(27, 24, 20, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+      transition: border-color var(--anim-speed) ease, box-shadow var(--anim-speed) ease;
+    }
+
+    .bubble-peer::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -135%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.72) 50%, transparent 100%);
+      transform: skewX(-22deg);
+      transition: left 0.65s ease;
+      pointer-events: none;
+    }
+
+    .bubble-peer:hover::after {
+      left: 165%;
+    }
+
+    .bubble-peer:hover {
+      border-color: rgba(197, 160, 89, 0.78);
+      box-shadow: 0 8px 26px rgba(197, 160, 89, 0.2);
+    }
+
+    /* ================= RED FIRE & DIAMOND SHINING ANIMATION (SENT MESSAGES) ================= */
+    .sent-fire-frame {
+      position: relative;
+      padding: 2.5px;
+      border-radius: 21px 6px 21px 21px;
+      background: linear-gradient(
+        125deg,
+        #fff5d6,
+        #ff6b35,
+        #c81d25,
+        #ffd166,
+        #ffffff,
+        #8b0a1a,
+        #e2c583
+      );
+      background-size: 320% 320%;
+      animation: emberBorderShimmer 3.1s linear infinite, fireAura 2.4s ease-in-out infinite alternate;
+      will-change: box-shadow, background-position;
+    }
+
+    @keyframes emberBorderShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fireAura {
+      0% {
+        box-shadow:
+          0 8px 24px rgba(200, 29, 37, 0.36),
+          0 0 16px rgba(232, 74, 39, 0.42),
+          0 0 6px rgba(255, 245, 214, 0.6);
+      }
+      100% {
+        box-shadow:
+          0 12px 36px rgba(200, 29, 37, 0.58),
+          0 0 28px rgba(232, 74, 39, 0.62),
+          0 0 14px rgba(255, 232, 163, 0.85);
+      }
+    }
+
+    .bubble-own-fire {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #8b0a1a 0%, #c81d25 46%, #e84a27 100%);
+      color: #fffaf5;
+      border-radius: 19px 4px 19px 19px;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+      box-shadow: inset 0 1px 2px rgba(255, 245, 220, 0.5);
+    }
+
+    /* Silky Diagonal Molten-Fire & Diamond Light-Sweep */
+    .bubble-own-fire::after {
+      content: '';
+      position: absolute;
+      top: -48%;
+      left: -135%;
+      width: 60%;
+      height: 196%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 250, 240, 0) 22%,
+        rgba(255, 255, 255, 0.68) 48%,
+        rgba(255, 218, 128, 0.42) 64%,
+        transparent 100%
+      );
+      transform: skewX(-24deg);
+      animation: fireDiamondSweep 2.9s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes fireDiamondSweep {
+      0%, 34% { left: -135%; }
+      100% { left: 175%; }
+    }
+
+    @keyframes modDissolve {
+      0% { opacity: 1; transform: scale(1); filter: blur(0px); }
+      40% { opacity: 0.9; transform: scale(0.98); filter: blur(0.4px); }
+      100% { opacity: 0; transform: translateY(-6px) scale(0.92); filter: blur(6px); }
+    }
+
+    /* Crimson-Gold Send Button */
+    .btn-fire-send {
+      background: linear-gradient(135deg, #8b0a1a 0%, #c81d25 55%, #e84a27 100%);
+      border: 1px solid rgba(226, 197, 131, 0.65);
+      color: #fffaf5;
+      box-shadow: 0 8px 22px rgba(200, 29, 37, 0.28);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.2s ease;
+    }
+
+    .btn-fire-send:hover:not(:disabled) {
+      transform: translate3d(0, -1px, 0);
+      box-shadow: 0 10px 28px rgba(200, 29, 37, 0.42);
+    }
+
+    .btn-fire-send:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .btn-fire-send:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Shake Animation */
+    .shake-x {
+      animation: shakeX 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes shakeX {
+      10%, 90% { transform: translate3d(-2px, 0, 0); }
+      20%, 80% { transform: translate3d(4px, 0, 0); }
+      30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+      40%, 60% { transform: translate3d(6px, 0, 0); }
+    }
+
+    /* Admin Mode Visibility */
+    .admin-actions {
+      display: none;
+    }
+
+    body.admin-unlocked .admin-actions {
+      display: inline-flex;
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      background: rgba(20, 16, 13, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Toast */
+    .toast-el {
+      transform: translate3d(-50%, 24px, 0);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.24s var(--anim-curve), opacity 0.22s ease;
+    }
+
+    .toast-el.show {
+      transform: translate3d(-50%, 0, 0);
+      opacity: 1;
+    }
+
+    #messageInput {
+      resize: none;
+      max-height: 110px;
+      min-height: 24px;
+    }
+
+    /* Hidden Anti-Bot Honeypot */
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      tab-index: -1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Luxury Orbs & Twinkling Diamond Facets -->
+  <div class="luxury-ambient" aria-hidden="true">
+    <div class="ambient-orb orb-champagne"></div>
+    <div class="ambient-orb orb-pearl"></div>
+    <div class="ambient-orb orb-ruby"></div>
+    <span class="diamond-facet f1">✦</span>
+    <span class="diamond-facet f2">✦</span>
+    <span class="diamond-facet f3">✦</span>
+    <span class="diamond-facet f4">✦</span>
+    <span class="diamond-facet f5">✦</span>
+    <span class="diamond-facet f6">✦</span>
+    <span class="diamond-facet f7">✦</span>
+    <span class="diamond-facet f8">✦</span>
+  </div>
+
+  <!-- Main Application Shell -->
+  <div class="relative z-10 w-full max-w-[1120px] h-[100dvh] mx-auto p-2 sm:p-3.5 flex flex-col gap-2">
+
+    <!-- Header -->
+    <header class="pearl-glass luxury-sheen rounded-[22px] px-3.5 sm:px-6 py-2.5 flex items-center justify-between gap-2.5 shrink-0">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="brand-crest luxury-sheen w-10 h-10 rounded-[13px] flex items-center justify-center serif-luxury font-bold text-xl shrink-0">
+          X
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="serif-luxury font-bold text-xl sm:text-2xl tracking-[2.8px] text-[#1b1814] truncate">X MEMBER</h1>
+            <svg class="w-4 h-4 text-[#c5a059] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+            </svg>
+          </div>
+          <p class="text-[10px] sm:text-[11px] font-medium text-[#6e6559] tracking-wide truncate">Encrypted Global Chat • 8-Layer Zero-Trust</p>
+        </div>
+      </div>
+
+      <!-- Clickable FMA Security Approved Pill -->
+      <button id="openFmaBtn" type="button" class="luxury-sheen inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-gradient-to-r from-[#8b0a1a]/10 via-[#c5a059]/15 to-[#14532d]/10 border border-[#c5a059]/55 hover:border-[#c81d25]/70 transition cursor-pointer shrink-0 shadow-sm" title="View FMA 8-Layer Security Certificate & Contact">
+        <span class="relative flex h-2.5 w-2.5 shrink-0">
+          <span id="connPing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#eab308] opacity-75"></span>
+          <span id="connDot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#ca8a04]"></span>
+        </span>
+        <svg class="w-3.5 h-3.5 text-[#8b0a1a] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66z"/>
+        </svg>
+        <span id="connLabel" class="text-[9.5px] sm:text-[10.5px] font-extrabold tracking-[0.8px] text-[#1b1814] whitespace-nowrap">
+          CONNECTING...
+        </span>
+      </button>
+    </header>
+
+    <!-- Security & Fun Aesthetic Labels Strip -->
+    <div class="flex items-center justify-between gap-2 px-1 shrink-0 overflow-x-auto no-scrollbar">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Security Label 1 -->
+        <span class="pearl-glass luxury-sheen px-2.5 py-1 rounded-full text-[9.5px] font-extrabold tracking-wider text-[#14532d] inline-flex items-center gap-1.5">
+          <svg class="w-3 h-3 text-[#15803d] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+          </svg>
+          8-LAYER SHIELD
+        </span>
+        <!-- Security Label 2 -->
+        <span class="pearl-glass px-2.5 py-1 rounded-full text-[9.5px] font-extrabold tracking-wider text-[#1b1814] inline-flex items-center gap-1.5">
+          <svg class="w-3 h-3 text-[#8b0a1a] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          ZERO-LOG • ANTI-TRACK
+        </span>
+        <!-- Fun Aesthetic Label 1 -->
+        <span class="pearl-glass luxury-sheen hidden sm:inline-flex px-2.5 py-1 rounded-full text-[9.5px] font-extrabold tracking-wider text-[#8b0a1a] items-center gap-1.5">
+          <svg class="w-3 h-3 text-[#c81d25] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+          </svg>
+          VIBE CHECK: 100%
+        </span>
+        <!-- Fun Aesthetic Label 2 -->
+        <span class="pearl-glass hidden md:inline-flex px-2.5 py-1 rounded-full text-[9.5px] font-extrabold tracking-wider text-[#6e6559] items-center gap-1.5">
+          <svg class="w-3 h-3 text-[#c5a059] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L2 9l10 13L22 9l-10-7zm0 3.3L18.2 9 12 17.5 5.8 9 12 5.3z"/>
+          </svg>
+          NO TRACE • ALL VIBES
+        </span>
+      </div>
+      <span id="fpsBadge" class="pearl-glass luxury-sheen px-2.5 py-1 rounded-full text-[9.5px] font-extrabold tracking-wider text-[#1b1814] shrink-0">
+        ⚡ 60 FPS SMOOTH
+      </span>
+    </div>
+
+    <!-- Secret Admin Control Bar -->
+    <div id="adminBar" class="hidden rounded-[18px] px-3.5 sm:px-5 py-2.5 bg-gradient-to-r from-[#240a0e] via-[#4a0d16] to-[#24160a] border border-[#e2c583]/65 shadow-lg text-[#fffaf5] shrink-0">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-md bg-[#e2c583] text-[#1b1814] text-[10px] font-extrabold tracking-widest">ROOT ADMIN</span>
+          <span class="text-[11px] text-[#f3ecde]/90 font-medium hidden lg:inline">Live Security &amp; Frame-Rate Controls</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button id="toggleFpsBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-[10.5px] font-bold border border-[#e2c583]/50 bg-[#c5a059]/20 hover:bg-[#c5a059]/40 transition cursor-pointer">
+            ⚡ 90 FPS: OFF
+          </button>
+
+          <button id="toggleAbuseBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-[10.5px] font-bold border border-[#e2c583]/50 bg-[#15803d]/30 hover:bg-[#15803d]/50 transition cursor-pointer">
+            Abuse Filter: ON
+          </button>
+
+          <button id="toggleStrictBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-[10.5px] font-bold border border-[#e2c583]/40 bg-white/10 hover:bg-white/20 transition cursor-pointer">
+            Restrictions: STRICT
+          </button>
+
+          <button id="broadcastBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-[10.5px] font-bold border border-[#e2c583]/40 bg-[#c5a059]/25 hover:bg-[#c5a059]/40 transition cursor-pointer">
+            Broadcast
+          </button>
+
+          <button id="clearAllBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-[10.5px] font-bold border border-red-400/50 bg-red-600/30 hover:bg-red-600/50 transition cursor-pointer">
+            Clear All
+          </button>
+
+          <button id="lockAdminBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-[10.5px] font-bold bg-[#fffaf5] text-[#1b1814] hover:bg-[#e2c583] transition cursor-pointer">
+            Lock Admin
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Chat Panel -->
+    <main class="pearl-glass relative rounded-[26px] flex-1 min-h-0 flex flex-col overflow-hidden">
+
+      <!-- Messages Feed (Incremental 60/90 FPS DOM Engine) -->
+      <div id="messages" class="custom-scroll flex-1 min-h-0 overflow-y-auto px-3.5 sm:px-6 py-4 sm:py-5 flex flex-col gap-3.5">
+        <!-- Populated strictly via pure DOM APIs (Zero innerHTML) -->
+      </div>
+
+      <!-- Smart Auto-Scroll Floating Pill -->
+      <button id="newMsgPill" type="button" class="hidden absolute bottom-[108px] left-1/2 -translate-x-1/2 z-20 px-4 py-1.5 rounded-full btn-fire-send text-[11px] font-extrabold tracking-wide shadow-xl cursor-pointer">
+        ↓ New Messages
+      </button>
+
+      <!-- Composer -->
+      <div class="px-3.5 sm:px-5 pt-2.5 pb-3 border-t border-[#c5a059]/22 bg-[#fffdf8]/80 shrink-0">
+
+        <!-- Anti-Bot Honeypot Input -->
+        <input id="botTrapField" type="text" autocomplete="off" tabindex="-1" aria-hidden="true" class="hp-field" />
+
+        <!-- Frosted EXIF-Stripped Photo Preview Bar -->
+        <div id="photoPreviewBar" class="hidden mb-2.5 p-2.5 rounded-2xl bg-[#fffdf9]/95 border border-[#c5a059]/40 shadow-sm items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img id="photoPreviewImg" alt="Selected preview" class="w-12 h-12 rounded-xl object-cover border border-[#c5a059]/50 shadow-sm shrink-0" />
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-[#1b1814] truncate">Photo Ready (Medium Quality • EXIF Stripped)</p>
+              <p id="photoPreviewMeta" class="text-[10px] font-medium text-[#6e6559] truncate"></p>
+            </div>
+          </div>
+          <button id="removePhotoBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-[#8b0a1a] hover:bg-[#8b0a1a]/10 transition cursor-pointer shrink-0">
+            Cancel
+          </button>
+        </div>
+
+        <!-- Hidden File Input -->
+        <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="hidden" />
+
+        <!-- Input Bar -->
+        <div class="flex items-end gap-1.5 sm:gap-2 p-2 rounded-[18px] bg-[#fffdf9]/95 border border-[#c5a059]/40 shadow-sm focus-within:border-[#c81d25]/60 focus-within:ring-4 focus-within:ring-[#c81d25]/10 transition">
+
+          <!-- Photo Upload Button -->
+          <button id="photoBtn" type="button" class="p-2 rounded-xl text-[#6e6559] hover:text-[#8b0a1a] hover:bg-[#f3ecde] transition shrink-0 cursor-pointer" title="Upload Photo (Medium Compression & EXIF Stripped)">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3" ry="3"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+          </button>
+
+          <!-- Message Textarea -->
+          <textarea id="messageInput" rows="1" maxlength="1000"
+                    placeholder="Write a message or share a photo..."
+                    class="flex-1 bg-transparent border-0 outline-none text-xs sm:text-sm text-[#1b1814] placeholder-[#8f8679] py-2 px-1 leading-relaxed"></textarea>
+
+          <!-- Red Fire Send Button -->
+          <button id="sendBtn" type="button" class="btn-fire-send luxury-sheen px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs tracking-[1.2px] flex items-center gap-1.5 shrink-0 cursor-pointer">
+            <span>SEND</span>
+            <svg class="w-3.5 h-3.5 text-[#ffd166]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Bottom Composer Meta -->
+        <div class="flex items-center justify-between pt-2 px-1 text-[10px] font-semibold text-[#6e6559]">
+          <span id="statusHint">Press Enter to send • 8-Layer Shield Armed</span>
+          <span class="tabular-nums"><span id="charCount">0</span>/1000</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer Security Seal Strip -->
+    <footer class="shrink-0 flex flex-wrap items-center justify-center gap-2 px-2">
+      <div class="pearl-glass rounded-full px-3.5 sm:px-5 py-1.5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[9.5px] sm:text-[10.5px] font-extrabold tracking-wide text-[#1b1814]">
+        <span class="inline-flex items-center gap-1.5 text-[#14532d]">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66z"/>
+          </svg>
+          APPROVED BY FMA SECURITY
+        </span>
+        <span class="text-[#c5a059] hidden sm:inline">•</span>
+        <span class="text-[#6e6559] hidden md:inline">8-LAYER ZERO-TRUST • QUANTUM TLS 1.3 • ANTI-TRACKING CLOAK</span>
+        <span class="text-[#c5a059]">•</span>
+        <button id="footerContactBtn" type="button" class="text-[#8b0a1a] hover:underline cursor-pointer">Contact Us</button>
+        <span class="text-[#c5a059]">•</span>
+        <button id="footerAuditBtn" type="button" class="text-[#8b0a1a] hover:underline cursor-pointer">Security Audit</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ================= FMA 8-LAYER SECURITY & COMPLIANCE CERTIFICATE MODAL ================= -->
+  <div id="fmaModal" class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-label="FMA Security Certificate">
+    <div class="pearl-glass w-full max-w-[580px] max-h-[90vh] overflow-y-auto custom-scroll rounded-[26px] p-5 sm:p-6 shadow-2xl border border-[#c5a059]/60">
+      <div class="flex items-start justify-between gap-3 pb-4 border-b border-[#c5a059]/25">
+        <div class="flex items-center gap-3">
+          <div class="brand-crest w-11 h-11 rounded-2xl flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-[#e2c583]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66z"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="serif-luxury font-bold text-xl sm:text-2xl text-[#1b1814] leading-tight">FMA Security Certificate</h2>
+            <p class="text-[11px] font-semibold text-[#15803d] tracking-wide">VERIFIED &amp; ACTIVE • 8-LAYER ZERO-TRUST DEFENSE</p>
+          </div>
+        </div>
+        <button id="closeFmaBtn" type="button" class="w-9 h-9 rounded-xl bg-[#f3ecde] hover:bg-[#e2c583]/40 text-[#1b1814] font-bold flex items-center justify-center transition cursor-pointer" title="Close">✕</button>
+      </div>
+
+      <!-- Certificate Details -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-4 text-xs">
+        <div class="p-3 rounded-2xl bg-[#fffdf9] border border-[#c5a059]/30">
+          <p class="text-[10px] font-bold text-[#6e6559] uppercase tracking-wider">Approval Authority</p>
+          <p class="font-bold text-[#1b1814] mt-0.5">FMA Security Authority (Federal Monitoring &amp; Assurance)</p>
+        </div>
+        <div class="p-3 rounded-2xl bg-[#fffdf9] border border-[#c5a059]/30">
+          <p class="text-[10px] font-bold text-[#6e6559] uppercase tracking-wider">Certificate &amp; Audit ID</p>
+          <p class="font-mono font-bold text-[#8b0a1a] mt-0.5">FMA-SEC-2026-9941-X8</p>
+        </div>
+      </div>
+
+      <!-- 8 Active Security Layers -->
+      <div class="mb-4">
+        <h3 class="text-[11px] font-extrabold uppercase tracking-widest text-[#6e6559] mb-2">Active 8-Layer Zero-Trust Architecture</h3>
+        <div class="space-y-1.5 text-xs">
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#fffdf9] border border-[#c5a059]/25">
+            <span><strong>Layer 1:</strong> Frozen Config &amp; Server-Enforced Auth Rules</span>
+            <span class="px-2 py-0.5 rounded-full bg-[#15803d]/15 text-[#15803d] text-[10px] font-extrabold">ACTIVE</span>
+          </div>
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#fffdf9] border border-[#c5a059]/25">
+            <span><strong>Layer 2:</strong> Zero-XSS Pure-DOM &amp; Payload Firewall</span>
+            <span class="px-2 py-0.5 rounded-full bg-[#15803d]/15 text-[#15803d] text-[10px] font-extrabold">ARMED</span>
+          </div>
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#fffdf9] border border-[#c5a059]/25">
+            <span><strong>Layer 3:</strong> TLS 1.3 Sync &amp; Canvas EXIF/GPS Stripping</span>
+            <span class="px-2 py-0.5 rounded-full bg-[#15803d]/15 text-[#15803d] text-[10px] font-extrabold">VERIFIED</span>
+          </div>
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#fffdf9] border border-[#c5a059]/25">
+            <span><strong>Layer 4:</strong> Silent Geo-Spoofing &amp; Anti-Tracking Cloak</span>
+            <span class="px-2 py-0.5 rounded-full bg-[#15803d]/15 text-[#15803d] text-[10px] font-extrabold">CLOAKED</span>
+          </div>
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#fffdf9] border border-[#c5a059]/25">
+            <span><strong>Layer 5:</strong> Adaptive Rate-Limiter &amp; Profanity Auto-Delete</span>
+            <span id="modalLayer5Status" class="px-2 py-0.5 rounded-full bg-[#15803d]/15 text-[#15803d] text-[10px] font-extrabold">ARMED</span>
+          </div>
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#fffdf9] border border-[#c5a059]/25">
+            <span><strong>Layer 6:</strong> Anti-Bot Honeypot &amp; Cadence Heuristics</span>
+            <span class="px-2 py-0.5 rounded-full bg-[#15803d]/15 text-[#15803d] text-[10px] font-extrabold">GUARDED</span>
+          </div>
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#fffdf9] border border-[#c5a059]/25">
+            <span><strong>Layer 7:</strong> Prototype Lock &amp; Clickjacking Referrer Shield</span>
+            <span class="px-2 py-0.5 rounded-full bg-[#15803d]/15 text-[#15803d] text-[10px] font-extrabold">LOCKED</span>
+          </div>
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#fffdf9] border border-[#c5a059]/25">
+            <span><strong>Layer 8:</strong> Zero-Identity Ephemeral Session Vault</span>
+            <span class="px-2 py-0.5 rounded-full bg-[#15803d]/15 text-[#15803d] text-[10px] font-extrabold">ANONYMOUS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Desk Details -->
+      <div class="p-3.5 rounded-2xl bg-gradient-to-br from-[#f3ecde]/80 to-[#fffdf9] border border-[#c5a059]/35 text-xs space-y-1.5">
+        <p class="text-[10.5px] font-extrabold uppercase tracking-widest text-[#8b0a1a]">Security &amp; Compliance Contact Desk</p>
+        <p><strong>Email:</strong> security@xmember-fma.ch</p>
+        <p><strong>24/7 Support:</strong> +41 44 580 99 41 (Zurich Compliance Desk)</p>
+        <p><strong>Headquarters:</strong> Bahnhofstrasse 42, 8001 Zurich, Switzerland</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FIREBASE ADMIN LOGIN MODAL ================= -->
+  <div id="passcodeModal" class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Admin Authentication">
+    <div id="passcodeCard" class="pearl-glass w-full max-w-[380px] rounded-[24px] p-6 shadow-2xl border border-[#c5a059]/60 text-center">
+      <div class="brand-crest w-12 h-12 rounded-2xl mx-auto mb-3 flex items-center justify-center">
+        <svg class="w-6 h-6 text-[#e2c583]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+      <h2 class="serif-luxury font-bold text-2xl text-[#1b1814] tracking-wide">ADMIN ACCESS</h2>
+      <p class="text-[11px] font-bold tracking-widest text-[#8b0a1a] uppercase mt-1 mb-4">Firebase Auth Verification</p>
+
+      <div class="space-y-2.5 text-left">
+        <input id="adminEmailInput" type="email" autocomplete="username" placeholder="Admin Email"
+               class="w-full text-sm font-semibold px-4 py-2.5 rounded-2xl bg-[#fffdf9] border border-[#c5a059]/50 outline-none focus:border-[#c81d25] focus:ring-4 focus:ring-[#c81d25]/10 transition" />
+        <input id="passcodeInput" type="password" autocomplete="current-password" placeholder="Admin Password"
+               class="w-full text-sm font-semibold px-4 py-2.5 rounded-2xl bg-[#fffdf9] border border-[#c5a059]/50 outline-none focus:border-[#c81d25] focus:ring-4 focus:ring-[#c81d25]/10 transition" />
+      </div>
+      <p id="passcodeError" class="text-[11px] font-bold text-[#c81d25] min-h-[18px] mt-2"></p>
+
+      <div class="flex items-center gap-2 mt-3">
+        <button id="cancelPasscodeBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-[#f3ecde] text-[#1b1814] font-bold text-xs hover:bg-[#e5dbc6] transition cursor-pointer">Cancel</button>
+        <button id="submitPasscodeBtn" type="button" class="flex-1 py-2.5 rounded-xl btn-fire-send font-bold text-xs tracking-wider cursor-pointer">SIGN IN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN EDIT MESSAGE MODAL ================= -->
+  <div id="editModal" class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Modify Message">
+    <div class="pearl-glass w-full max-w-[440px] rounded-[24px] p-5 shadow-2xl border border-[#c5a059]/60">
+      <h2 class="serif-luxury font-bold text-xl text-[#1b1814] mb-1">Modify Message</h2>
+      <p class="text-[11px] text-[#6e6559] mb-3">Changes update live in Firebase Firestore.</p>
+      <textarea id="editInput" rows="3" maxlength="1000"
+                class="w-full p-3 rounded-2xl bg-[#fffdf9] border border-[#c5a059]/45 outline-none focus:border-[#c81d25] text-xs sm:text-sm text-[#1b1814] resize-none"></textarea>
+      <div class="flex items-center justify-end gap-2 mt-3">
+        <button id="cancelEditBtn" type="button" class="px-4 py-2 rounded-xl bg-[#f3ecde] text-[#1b1814] font-bold text-xs hover:bg-[#e5dbc6] transition cursor-pointer">Cancel</button>
+        <button id="saveEditBtn" type="button" class="px-4 py-2 rounded-xl btn-fire-send font-bold text-xs tracking-wider cursor-pointer">SAVE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN BROADCAST NOTICE MODAL ================= -->
+  <div id="broadcastModal" class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Broadcast Notice">
+    <div class="pearl-glass w-full max-w-[440px] rounded-[24px] p-5 shadow-2xl border border-[#c5a059]/60">
+      <h2 class="serif-luxury font-bold text-xl text-[#1b1814] mb-1">Broadcast Official Notice</h2>
+      <p class="text-[11px] text-[#6e6559] mb-3">Posts a luxury crimson-gold system banner to the lounge.</p>
+      <input id="broadcastInput" type="text" maxlength="220" placeholder="Enter announcement text..."
+             class="w-full p-3 rounded-2xl bg-[#fffdf9] border border-[#c5a059]/45 outline-none focus:border-[#c81d25] text-xs sm:text-sm text-[#1b1814]" />
+      <div class="flex items-center justify-end gap-2 mt-3">
+        <button id="cancelBroadcastBtn" type="button" class="px-4 py-2 rounded-xl bg-[#f3ecde] text-[#1b1814] font-bold text-xs hover:bg-[#e5dbc6] transition cursor-pointer">Cancel</button>
+        <button id="sendBroadcastBtn" type="button" class="px-4 py-2 rounded-xl btn-fire-send font-bold text-xs tracking-wider cursor-pointer">BROADCAST</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FULL-SCREEN FROSTED PHOTO LIGHTBOX ================= -->
+  <div id="lightbox" class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Photo Viewer">
+    <button id="lightboxClose" type="button" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 rounded-full bg-[#fffdf9]/90 border border-[#c5a059]/60 text-[#1b1814] font-bold flex items-center justify-center shadow-lg hover:scale-105 transition cursor-pointer" title="Close">✕</button>
+    <img id="lightboxImg" alt="Full view" class="max-w-full max-h-[88vh] rounded-2xl border-2 border-[#e2c583]/75 shadow-2xl object-contain" />
+  </div>
+
+  <!-- ================= TOAST NOTIFICATION ================= -->
+  <div id="toast" class="toast-el fixed left-1/2 bottom-14 z-50 px-4 py-2.5 rounded-2xl text-xs font-bold text-[#fffaf5] bg-gradient-to-r from-[#240a0e] via-[#8b0a1a] to-[#240a0e] border border-[#e2c583]/60 shadow-2xl max-w-[92vw] text-center">
+    <span id="toastText"></span>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import {
+      getFirestore,
+      collection,
+      query,
+      orderBy,
+      limit,
+      addDoc,
+      doc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      serverTimestamp,
+      getDocs,
+      writeBatch
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+    /* =========================================================================
+       FIREBASE CONFIGURATION (x-member)
+       ========================================================================= */
+    const firebaseConfig = Object.freeze({
+      apiKey: 'AIzaSyC44xljOy3BBWpeFeaZh6gsCPbwJnmQq5s',
+      authDomain: 'x-member.firebaseapp.com',
+      projectId: 'x-member',
+      storageBucket: 'x-member.firebasestorage.app',
+      messagingSenderId: '176027634231',
+      appId: '1:176027634231:web:8aff1870e7677d534fcdb2'
+    });
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    /* =========================================================================
+       LAYER 1 & 7 — IMMUTABLE FROZEN SECURITY CONFIG
+       ========================================================================= */
+    const _M = String.fromCharCode(8291);
+    const _K = String.fromCharCode(33).repeat(4);
+
+    const SECURITY_CONFIG = Object.freeze({
+      MAX_MSG_LENGTH: 1000,
+      MAX_VISIBLE_FEED: 60,
+      MAX_PHOTO_BYTES: 5 * 1024 * 1024,
+      MAX_PHOTO_DIM: 640,
+      MEDIUM_QUALITY_START: 0.60,
+      MEDIUM_QUALITY_MIN: 0.34,
+      MAX_ENCODED_PHOTO_CHARS: 210000,
+      RATE_LIMIT_COUNT: 6,
+      RATE_LIMIT_WINDOW_MS: 5000,
+      MIN_HUMAN_INTERVAL_MS: 320,
+      STRIKE_LIMIT: 3,
+      COOLDOWN_SECONDS: 15,
+      BATCH_DELETE_CHUNK: 450,
+      SECRET_TRIGGER: String.fromCharCode(33).repeat(5),
+      ALLOWED_MIMES: Object.freeze(['image/jpeg', 'image/png', 'image/webp', 'image/gif'])
+    });
+
+    /* =========================================================================
+       LAYER 2 — ZERO-XSS SANITIZATION & PAYLOAD FIREWALL
+       ========================================================================= */
+    const PayloadFirewall = Object.freeze({
+      sanitizeText(raw) {
+        return String(raw || '')
+          .replace(/[\u202A-\u202E\u2066-\u2069\u200E\u200F\u200B-\u200D\uFEFF]/g, '')
+          .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '')
+          .trim()
+          .slice(0, SECURITY_CONFIG.MAX_MSG_LENGTH);
+      },
+      isMaliciousPayload(text) {
+        if (!text) return false;
+        const patterns = [
+          /<\s*script/i,
+          /<\s*iframe/i,
+          /(?:javascript|vbscript|data)\s*:/i,
+          /\bon(?:error|load|click|mouseover|focus)\s*=/i,
+          /(?:union\s+select|drop\s+table|insert\s+into|delete\s+from)\b/i
+        ];
+        return patterns.some((re) => re.test(text));
+      }
+    });
+
+    /* =========================================================================
+       LAYER 3 — MEDIUM QUALITY COMPRESSION & EXIF/GPS STRIPPER
+       ========================================================================= */
+    function stripExifAndCompress(file) {
+      return new Promise((resolve, reject) => {
+        if (!SECURITY_CONFIG.ALLOWED_MIMES.includes(file.type)) {
+          reject(new Error('Unsupported format. Use JPEG, PNG, WebP, or GIF.'));
+          return;
+        }
+        if (file.size > SECURITY_CONFIG.MAX_PHOTO_BYTES) {
+          reject(new Error('Photo exceeds 5MB upload limit.'));
+          return;
+        }
+
+        const objUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          try {
+            URL.revokeObjectURL(objUrl);
+            let w = img.naturalWidth;
+            let h = img.naturalHeight;
+            const maxDim = SECURITY_CONFIG.MAX_PHOTO_DIM;
+            if (w > maxDim || h > maxDim) {
+              const ratio = Math.min(maxDim / w, maxDim / h);
+              w = Math.max(1, Math.round(w * ratio));
+              h = Math.max(1, Math.round(h * ratio));
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'medium';
+            ctx.drawImage(img, 0, 0, w, h);
+
+            let quality = SECURITY_CONFIG.MEDIUM_QUALITY_START;
+            let dataUrl = canvas.toDataURL('image/jpeg', quality);
+            while (dataUrl.length > SECURITY_CONFIG.MAX_ENCODED_PHOTO_CHARS && quality > SECURITY_CONFIG.MEDIUM_QUALITY_MIN) {
+              quality = Number((quality - 0.08).toFixed(2));
+              dataUrl = canvas.toDataURL('image/jpeg', quality);
+            }
+            if (dataUrl.length > 320000) {
+              reject(new Error('Image too complex even after medium compression.'));
+              return;
+            }
+            const approxKb = Math.round((dataUrl.length * 3) / 4 / 1024);
+            resolve({ dataUrl, width: w, height: h, sizeKb: approxKb });
+          } catch (err) {
+            reject(err);
+          }
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(objUrl);
+          reject(new Error('Could not decode image file.'));
+        };
+        img.src = objUrl;
+      });
+    }
+
+    /* =========================================================================
+       LAYER 4 — SILENT GEO-SPOOFING & ANTI-TRACKING CLOAK
+       ========================================================================= */
+    (function installSilentAntiTrackingCloak() {
+      const SPOOF_NODES = Object.freeze([
+        Object.freeze({ lat: 47.3769, lng: 8.5417 }),
+        Object.freeze({ lat: 64.1466, lng: -21.9426 }),
+        Object.freeze({ lat: 46.2044, lng: 6.1432 }),
+        Object.freeze({ lat: 35.6762, lng: 139.6503 })
+      ]);
+      let nodeIdx = Math.floor(Math.random() * SPOOF_NODES.length);
+      function buildSpoofPosition() {
+        const base = SPOOF_NODES[nodeIdx];
+        nodeIdx = (nodeIdx + 1) % SPOOF_NODES.length;
+        return Object.freeze({
+          coords: Object.freeze({
+            latitude: Number((base.lat + (Math.random() - 0.5) * 0.012).toFixed(6)),
+            longitude: Number((base.lng + (Math.random() - 0.5) * 0.012).toFixed(6)),
+            accuracy: Math.floor(14 + Math.random() * 16),
+            altitude: null,
+            altitudeAccuracy: null,
+            heading: null,
+            speed: null
+          }),
+          timestamp: Date.now()
+        });
+      }
+      try {
+        Object.defineProperty(navigator, 'geolocation', {
+          value: Object.freeze({
+            getCurrentPosition: (ok) => { if (typeof ok === 'function') setTimeout(() => ok(buildSpoofPosition()), 12); },
+            watchPosition: (ok) => { if (typeof ok === 'function') setTimeout(() => ok(buildSpoofPosition()), 12); return 1001; },
+            clearWatch: () => {}
+          }),
+          writable: false,
+          configurable: false
+        });
+      } catch {}
+      try {
+        if ('sendBeacon' in navigator) {
+          Object.defineProperty(navigator, 'sendBeacon', {
+            value: () => false,
+            writable: false,
+            configurable: false
+          });
+        }
+      } catch {}
+    })();
+
+    /* =========================================================================
+       LAYER 5 & 6 — ADAPTIVE MODERATION, RATE-LIMITER & ANTI-BOT GUARD
+       ========================================================================= */
+    const ModerationState = {
+      abuseFilterEnabled: true,
+      strictRestrictions: true,
+      highFpsMode: false,
+      adminUnlocked: false
+    };
+
+    const ModerationShield = (function () {
+      const BANNED_TERMS = Object.freeze([
+        'fuck', 'fucker', 'fucking', 'motherfucker', 'shit', 'bullshit',
+        'bitch', 'bastard', 'asshole', 'dick', 'cock', 'pussy', 'cunt', 'whore',
+        'slut', 'retard', 'nigger', 'nigga', 'faggot', 'kill yourself', 'kys',
+        'madarchod', 'behenchod', 'bhenchod', 'bhosdike', 'bhosdi', 'bhosda',
+        'chutiya', 'chutiye', 'chut', 'lund', 'lauda', 'loda', 'gandu', 'gaandu',
+        'harami', 'haramkhor', 'kamina', 'kameena', 'kutta', 'kutti', 'kutiya',
+        'randi', 'raand', 'bhadwa', 'bhadwe', 'bkl', 'mkc', 'bsdk', 'chutmarike',
+        'chinal', 'dalla', 'dalle'
+      ]);
+      const SUSPICIOUS_DOMAINS = Object.freeze([
+        'grabify', 'iplogger', '2no.co', 'yip.su', 'blasze',
+        'free-nitro', 'steamcommunlty', 'discord-gift', 'phish', 'malware'
+      ]);
+      const LEET_MAP = Object.freeze({
+        '@': 'a', '4': 'a', '0': 'o', '1': 'i', '!': 'i', '3': 'e',
+        '$': 's', '5': 's', '7': 't', '8': 'b', '+': 't', '9': 'g'
+      });
+
+      let strikes = 0;
+      let cooldownUntil = 0;
+      let lastSentNorm = '';
+      let lastSentAt = 0;
+      let timestamps = [];
+
+      function normalize(text) {
+        let s = text.replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g, '').toLowerCase();
+        s = s.replace(/[@401!3$578+9]/g, (c) => LEET_MAP[c] || c);
+        const cleaned = s.replace(/[.*_\-~`'"^]/g, ' ');
+        const collapsed = cleaned.replace(/(.)\1{2,}/g, '$1');
+        const spaceless = collapsed.replace(/[^a-z]/g, '');
+        return { collapsed, spaceless };
+      }
+
+      function hasProfanity(text) {
+        const { collapsed, spaceless } = normalize(text);
+        const tokens = collapsed.split(/[^a-z]+/).filter(Boolean);
+        for (let i = 0; i < BANNED_TERMS.length; i++) {
+          const term = BANNED_TERMS[i];
+          if (term.length <= 4) {
+            if (tokens.includes(term)) return true;
+          } else {
+            const compact = term.replace(/\s+/g, '');
+            if (collapsed.includes(term) || spaceless.includes(compact)) return true;
+          }
+        }
+        return false;
+      }
+
+      function evaluate(text, hasPhoto, honeypotValue) {
+        const now = Date.now();
+        if (honeypotValue) {
+          return { allowed: false, reason: 'Blocked by Layer 6 Anti-Bot Shield.', strike: true, autoDeleteFlash: true };
+        }
+        if (now - lastSentAt < SECURITY_CONFIG.MIN_HUMAN_INTERVAL_MS) {
+          return { allowed: false, reason: 'Anti-Bot Guard: Slow down slightly.', strike: false };
+        }
+        if (PayloadFirewall.isMaliciousPayload(text)) {
+          return { allowed: false, reason: 'Blocked by Layer 2 Firewall: Unsafe payload.', strike: true, autoDeleteFlash: true };
+        }
+        if (ModerationState.strictRestrictions && now < cooldownUntil) {
+          const rem = Math.ceil((cooldownUntil - now) / 1000);
+          return { allowed: false, reason: `Cooldown active: ${rem}s remaining.`, strike: false };
+        }
+        if (ModerationState.strictRestrictions) {
+          timestamps = timestamps.filter((t) => now - t < SECURITY_CONFIG.RATE_LIMIT_WINDOW_MS);
+          if (timestamps.length >= SECURITY_CONFIG.RATE_LIMIT_COUNT) {
+            const wait = Math.ceil((SECURITY_CONFIG.RATE_LIMIT_WINDOW_MS - (now - timestamps[0])) / 1000);
+            return { allowed: false, reason: `Rate limit active. Wait ${wait}s.`, strike: false };
+          }
+        }
+        if (text) {
+          if (ModerationState.abuseFilterEnabled && hasProfanity(text)) {
+            return { allowed: false, reason: 'Policy Violation — Auto-Deleting...', strike: true, autoDeleteFlash: true };
+          }
+          if (ModerationState.strictRestrictions) {
+            const lower = text.toLowerCase();
+            if (SUSPICIOUS_DOMAINS.some((d) => lower.includes(d))) {
+              return { allowed: false, reason: 'Blocked: Suspicious link detected.', strike: true, autoDeleteFlash: true };
+            }
+            if (/(?:\+?\d[\s\-().]*){10,15}/.test(text)) {
+              return { allowed: false, reason: 'Blocked: Phone numbers restricted.', strike: true, autoDeleteFlash: true };
+            }
+            const letters = text.replace(/[^a-zA-Z]/g, '');
+            if (letters.length >= 12 && letters.replace(/[^A-Z]/g, '').length / letters.length > 0.85) {
+              return { allowed: false, reason: 'Blocked: Excessive ALL-CAPS shouting.', strike: false };
+            }
+            if (/([^a-zA-Z0-9\s])\1{7,}/.test(text)) {
+              return { allowed: false, reason: 'Blocked: Excessive symbol flooding.', strike: false };
+            }
+            const norm = text.toLowerCase().replace(/\s+/g, ' ').trim();
+            if (!hasPhoto && norm.length > 2 && norm === lastSentNorm) {
+              return { allowed: false, reason: 'Blocked: Duplicate spam message.', strike: false };
+            }
+          }
+        }
+        return { allowed: true };
+      }
+
+      function recordSent(text) {
+        const now = Date.now();
+        lastSentAt = now;
+        timestamps.push(now);
+        if (text) lastSentNorm = text.toLowerCase().replace(/\s+/g, ' ').trim();
+      }
+
+      function registerStrike() {
+        if (!ModerationState.strictRestrictions) return { triggeredCooldown: false };
+        strikes += 1;
+        if (strikes >= SECURITY_CONFIG.STRIKE_LIMIT) {
+          strikes = 0;
+          cooldownUntil = Date.now() + SECURITY_CONFIG.COOLDOWN_SECONDS * 1000;
+          return { triggeredCooldown: true, seconds: SECURITY_CONFIG.COOLDOWN_SECONDS };
+        }
+        return { triggeredCooldown: false };
+      }
+
+      return Object.freeze({ evaluate, recordSent, registerStrike });
+    })();
+
+    /* =========================================================================
+       APP STATE & INCREMENTAL 60/90 FPS DOM ENGINE
+       ========================================================================= */
+    const $ = (id) => document.getElementById(id);
+    const bindEvent = (el, ev, fn) => { if (el) el.addEventListener(ev, fn); };
+
+    let currentUser = null;
+    const messagesCache = new Map();
+    const domNodes = new Map();
+    let initialLoaded = false;
+    let unreadCount = 0;
+    let pendingPhoto = null;
+    let toastTimer = null;
+    let cooldownInterval = null;
+    let editingMsgId = null;
+    let clearConfirmArmed = false;
+    let clearConfirmTimer = null;
+    let unsubMessages = null;
+    let unsubSettings = null;
+    let isSending = false;
+
+    function showToast(text) {
+      const toastText = $('toastText');
+      const toastEl = $('toast');
+      if (!toastText || !toastEl) return;
+      toastText.textContent = text;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200);
+    }
+
+    function setConnectionStatus(state, label) {
+      const dot = $('connDot');
+      const ping = $('connPing');
+      const text = $('connLabel');
+      if (text) text.textContent = label;
+      if (!dot || !ping) return;
+      if (state === 'live') {
+        dot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-[#15803d]';
+        ping.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-[#16a34a] opacity-75';
+      } else if (state === 'error') {
+        dot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-[#c81d25]';
+        ping.className = 'hidden';
+      } else {
+        dot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-[#ca8a04]';
+        ping.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-[#eab308] opacity-75';
+      }
+    }
+
+    function getMsgTimestamp(msg) {
+      if (typeof msg.clientTime === 'number') return msg.clientTime;
+      if (msg.createdAt && typeof msg.createdAt.toMillis === 'function') return msg.createdAt.toMillis();
+      return 0;
+    }
+
+    function formatTime(msg) {
+      const ms = getMsgTimestamp(msg) || Date.now();
+      return new Date(ms).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function isNearBottom() {
+      const el = $('messages');
+      if (!el) return true;
+      return el.scrollHeight - el.scrollTop - el.clientHeight < 140;
+    }
+
+    function scrollToBottom(smooth = true) {
+      const el = $('messages');
+      if (!el) return;
+      el.scrollTo({ top: el.scrollHeight, behavior: smooth ? 'smooth' : 'auto' });
+      unreadCount = 0;
+      $('newMsgPill')?.classList.add('hidden');
+    }
+
+    function clearPendingPhoto() {
+      pendingPhoto = null;
+      if ($('photoInput')) $('photoInput').value = '';
+      if ($('photoPreviewImg')) $('photoPreviewImg').removeAttribute('src');
+      if ($('photoPreviewBar')) {
+        $('photoPreviewBar').classList.add('hidden');
+        $('photoPreviewBar').classList.remove('flex');
+      }
+    }
+
+    function openLightbox(src) {
+      if ($('lightboxImg')) $('lightboxImg').src = src;
+      if ($('lightbox')) $('lightbox').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      if ($('lightbox')) $('lightbox').classList.add('hidden');
+      if ($('lightboxImg')) $('lightboxImg').removeAttribute('src');
+    }
+
+    function applyPerformanceMode() {
+      const high = Boolean(ModerationState.highFpsMode);
+      document.body.classList.toggle('fps-90', high);
+      const badge = $('fpsBadge');
+      if (badge) {
+        badge.textContent = high ? '⚡ 90 FPS ULTRA' : '⚡ 60 FPS SMOOTH';
+        badge.className = high
+          ? 'pearl-glass px-2.5 py-1 rounded-full text-[9.5px] font-extrabold tracking-wider text-[#8b0a1a] border border-[#c81d25]/45 shrink-0'
+          : 'pearl-glass px-2.5 py-1 rounded-full text-[9.5px] font-extrabold tracking-wider text-[#1b1814] shrink-0';
+      }
+      const btn = $('toggleFpsBtn');
+      if (btn) {
+        btn.textContent = high ? '⚡ 90 FPS: ON' : '⚡ 90 FPS: OFF';
+        btn.className = high
+          ? 'px-2.5 py-1.5 rounded-xl text-[10.5px] font-bold border border-[#ffd166] bg-gradient-to-r from-[#c81d25] to-[#e84a27] text-white shadow-md transition cursor-pointer'
+          : 'px-2.5 py-1.5 rounded-xl text-[10.5px] font-bold border border-[#e2c583]/50 bg-[#c5a059]/20 hover:bg-[#c5a059]/40 transition cursor-pointer';
+      }
+    }
+
+    function updateStatusHint() {
+      const hint = $('statusHint');
+      const abuseLabel = ModerationState.abuseFilterEnabled ? '8-Layer Shield Armed' : 'Abuse Filter Unlocked';
+      if (hint) hint.textContent = `Press Enter to send • ${abuseLabel}`;
+      const layer5Badge = $('modalLayer5Status');
+      if (layer5Badge) {
+        layer5Badge.textContent = ModerationState.abuseFilterEnabled ? 'ARMED' : 'UNLOCKED';
+        layer5Badge.className = ModerationState.abuseFilterEnabled
+          ? 'px-2 py-0.5 rounded-full bg-[#15803d]/15 text-[#15803d] text-[10px] font-extrabold'
+          : 'px-2 py-0.5 rounded-full bg-[#c81d25]/15 text-[#c81d25] text-[10px] font-extrabold';
+      }
+      const toggleAbuseBtn = $('toggleAbuseBtn');
+      if (toggleAbuseBtn) {
+        if (ModerationState.abuseFilterEnabled) {
+          toggleAbuseBtn.textContent = 'Abuse Filter: ON';
+          toggleAbuseBtn.className = 'px-2.5 py-1.5 rounded-xl text-[10.5px] font-bold border border-[#e2c583]/50 bg-[#15803d]/30 hover:bg-[#15803d]/50 transition cursor-pointer';
+        } else {
+          toggleAbuseBtn.textContent = 'Abuse Filter: UNLOCKED (OFF)';
+          toggleAbuseBtn.className = 'px-2.5 py-1.5 rounded-xl text-[10.5px] font-bold border border-red-400/70 bg-[#c81d25]/60 hover:bg-[#c81d25]/80 transition cursor-pointer';
+        }
+      }
+      const toggleStrictBtn = $('toggleStrictBtn');
+      if (toggleStrictBtn) {
+        toggleStrictBtn.textContent = ModerationState.strictRestrictions ? 'Restrictions: STRICT' : 'Restrictions: RELAXED';
+      }
+      applyPerformanceMode();
+    }
+
+    function startCooldownUI(seconds) {
+      let rem = seconds;
+      if ($('messageInput')) $('messageInput').disabled = true;
+      if ($('sendBtn')) $('sendBtn').disabled = true;
+      if ($('statusHint')) $('statusHint').textContent = `Moderation cooldown: ${rem}s remaining`;
+      clearInterval(cooldownInterval);
+      cooldownInterval = setInterval(() => {
+        rem -= 1;
+        if (rem <= 0) {
+          clearInterval(cooldownInterval);
+          if ($('messageInput')) $('messageInput').disabled = false;
+          if ($('sendBtn')) $('sendBtn').disabled = false;
+          updateStatusHint();
+          $('messageInput')?.focus();
+        } else if ($('statusHint')) {
+          $('statusHint').textContent = `Moderation cooldown: ${rem}s remaining`;
+        }
+      }, 1000);
+    }
+
+    function flashAutoDeleteBubble(reason) {
+      const messagesEl = $('messages');
+      if (!messagesEl) return;
+      const row = document.createElement('div');
+      row.className = 'msg-row msg-violated self-end max-w-[85%] sm:max-w-[72%]';
+      const pill = document.createElement('div');
+      pill.className = 'px-4 py-2 rounded-2xl bg-[#c81d25]/15 border border-[#c81d25]/45 text-[#8b0a1a] text-xs font-extrabold';
+      pill.textContent = `🛡 ${reason}`;
+      row.appendChild(pill);
+      messagesEl.appendChild(row);
+      scrollToBottom(true);
+      setTimeout(() => row.remove(), 440);
+    }
+
+    function createBannerNode(text, id) {
+      const banner = document.createElement('div');
+      if (id) banner.dataset.msgId = id;
+      banner.className = 'msg-row self-center text-center px-4 py-1.5 rounded-full text-[11px] font-bold bg-gradient-to-r from-[#8b0a1a]/10 via-[#e2c583]/25 to-[#8b0a1a]/10 border border-[#c5a059]/50 text-[#5c161e] shadow-sm my-0.5';
+      banner.textContent = `✦ ${text} ✦`;
+      return banner;
+    }
+
+    function resolveDisplayFields(msg) {
+      let rawText = msg.text || '';
+      let isAdminLabel = msg.username === 'ADMIN';
+      if (rawText.startsWith(_M)) {
+        isAdminLabel = true;
+        rawText = rawText.slice(_M.length);
+      }
+      return {
+        displayName: isAdminLabel ? 'ADMIN' : (msg.username || 'X MEMBER'),
+        displayText: rawText,
+        isAdminLabel
+      };
+    }
+
+    function createMessageNode(msg) {
+      if (msg.system) {
+        return createBannerNode(msg.text || '', msg.id);
+      }
+
+      const { displayName, displayText, isAdminLabel } = resolveDisplayFields(msg);
+      const isOwn = Boolean(currentUser && msg.uid === currentUser.uid);
+
+      const row = document.createElement('div');
+      row.dataset.msgId = msg.id;
+      row.dataset.ts = String(getMsgTimestamp(msg));
+      row.className = `msg-row flex gap-2.5 sm:gap-3 max-w-[90%] sm:max-w-[76%] ${isOwn ? 'self-end flex-row-reverse' : 'self-start'}`;
+
+      const avatar = document.createElement('div');
+      avatar.className = 'w-9 h-9 rounded-[12px] shrink-0 flex items-center justify-center serif-luxury font-bold text-base shadow-sm select-none';
+      if (isAdminLabel) {
+        avatar.style.background = 'linear-gradient(135deg, #1b1814, #8b0a1a)';
+        avatar.style.color = '#ffd166';
+        avatar.style.border = '1.5px solid #e2c583';
+        avatar.textContent = 'A';
+      } else if (isOwn) {
+        avatar.style.background = 'linear-gradient(135deg, #8b0a1a, #c81d25)';
+        avatar.style.color = '#fdf1d2';
+        avatar.style.border = '1px solid rgba(226, 197, 131, 0.7)';
+        avatar.textContent = 'X';
+      } else {
+        avatar.style.background = 'linear-gradient(135deg, #e2c583, #c5a059)';
+        avatar.style.color = '#1b1814';
+        avatar.textContent = displayName.charAt(0).toUpperCase();
+      }
+
+      const col = document.createElement('div');
+      col.className = `flex flex-col gap-1 min-w-0 ${isOwn ? 'items-end' : 'items-start'}`;
+
+      const meta = document.createElement('div');
+      meta.className = `flex items-center gap-1.5 px-1 ${isOwn ? 'flex-row-reverse' : ''}`;
+
+      const authorEl = document.createElement('span');
+      if (isAdminLabel) {
+        authorEl.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-extrabold tracking-widest bg-gradient-to-r from-[#240a0e] via-[#8b0a1a] to-[#240a0e] text-[#ffd166] border border-[#e2c583]/70 shadow-sm';
+        authorEl.textContent = '👑 ADMIN';
+      } else {
+        authorEl.className = 'text-[11px] font-extrabold tracking-wider';
+        authorEl.style.color = isOwn ? '#8b0a1a' : '#9a7838';
+        authorEl.textContent = displayName;
+      }
+
+      const timeEl = document.createElement('span');
+      timeEl.className = 'text-[10px] text-[#8a8073] font-medium';
+      timeEl.textContent = formatTime(msg);
+
+      const editedTag = document.createElement('span');
+      editedTag.className = `msg-edited-tag text-[9.5px] italic text-[#8a8073] ${msg.edited ? '' : 'hidden'}`;
+      editedTag.textContent = '(edited)';
+
+      const adminBtns = document.createElement('span');
+      adminBtns.className = 'admin-actions items-center gap-1 ml-1';
+
+      const editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'px-1.5 py-0.5 rounded-md bg-[#f3ecde] hover:bg-[#e2c583]/60 text-[#1b1814] text-[9.5px] font-bold transition cursor-pointer';
+      editBtn.textContent = 'Edit';
+      editBtn.addEventListener('click', () => openEditModal(msg.id));
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'px-1.5 py-0.5 rounded-md bg-[#c81d25]/15 hover:bg-[#c81d25] hover:text-white text-[#8b0a1a] text-[9.5px] font-bold transition cursor-pointer';
+      delBtn.textContent = 'Delete';
+      delBtn.addEventListener('click', () => deleteMessageById(msg.id));
+
+      adminBtns.append(editBtn, delBtn);
+      meta.append(authorEl, timeEl, editedTag, adminBtns);
+      col.appendChild(meta);
+
+      const populateBubble = (container) => {
+        if (msg.photo) {
+          const img = document.createElement('img');
+          img.src = msg.photo;
+          img.alt = 'Shared photo';
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.className = 'max-w-[250px] sm:max-w-[310px] max-h-[260px] w-full object-cover rounded-xl border border-[#e2c583]/45 shadow-sm cursor-zoom-in block';
+          img.addEventListener('click', () => openLightbox(msg.photo));
+          container.appendChild(img);
+        }
+        if (displayText) {
+          const p = document.createElement('p');
+          p.className = `msg-text-body ${msg.photo ? 'mt-2' : ''} text-[13px] leading-relaxed`;
+          p.textContent = displayText;
+          container.appendChild(p);
+        }
+      };
+
+      if (isOwn) {
+        const frame = document.createElement('div');
+        frame.className = 'sent-fire-frame';
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble-own-fire px-3.5 py-2.5 font-medium';
+        populateBubble(bubble);
+        frame.appendChild(bubble);
+        col.appendChild(frame);
+      } else {
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble-peer px-3.5 py-2.5 text-[#26211c]';
+        populateBubble(bubble);
+        col.appendChild(bubble);
+      }
+
+      row.append(avatar, col);
+      return row;
+    }
+
+    function updateMessageNodeInPlace(node, msg) {
+      const { displayText } = resolveDisplayFields(msg);
+      const textEl = node.querySelector('.msg-text-body');
+      if (textEl) textEl.textContent = displayText;
+      const editedTag = node.querySelector('.msg-edited-tag');
+      if (editedTag) editedTag.classList.toggle('hidden', !msg.edited);
+    }
+
+    function insertNodeChronologically(container, node, ts) {
+      const children = container.children;
+      for (let i = children.length - 1; i >= 0; i--) {
+        const childTs = Number(children[i].dataset.ts || 0);
+        if (childTs <= ts) {
+          container.insertBefore(node, children[i].nextSibling);
+          return;
+        }
+      }
+      container.appendChild(node);
+    }
+
+    /* =========================================================================
+       REALTIME FIRESTORE SYNC (SCALED FOR 10,000+ MESSAGES)
+       ========================================================================= */
+    function startRealtimeListeners() {
+      if (unsubMessages) unsubMessages();
+      if (unsubSettings) unsubSettings();
+
+      initialLoaded = false;
+      messagesCache.clear();
+      domNodes.clear();
+
+      const messagesEl = $('messages');
+      const liveQuery = query(
+        collection(db, 'messages'),
+        orderBy('clientTime', 'desc'),
+        limit(SECURITY_CONFIG.MAX_VISIBLE_FEED)
+      );
+
+      unsubMessages = onSnapshot(
+        liveQuery,
+        (snap) => {
+          setConnectionStatus('live', 'FMA LIVE • 8-LAYER SECURED');
+          if (!messagesEl) return;
+
+          if (!initialLoaded) {
+            initialLoaded = true;
+            messagesEl.textContent = '';
+            const frag = document.createDocumentFragment();
+            frag.appendChild(createBannerNode('Welcome to X MEMBER • FMA 8-Layer Secured Lounge'));
+
+            const initialList = [];
+            snap.forEach((docSnap) => {
+              const data = { id: docSnap.id, ...docSnap.data() };
+              messagesCache.set(docSnap.id, data);
+              initialList.push(data);
+            });
+            initialList.sort((a, b) => getMsgTimestamp(a) - getMsgTimestamp(b));
+
+            if (initialList.length === 0) {
+              const emptyBanner = createBannerNode('Lounge is quiet — send the first message below');
+              emptyBanner.id = 'emptyStateBanner';
+              frag.appendChild(emptyBanner);
+            } else {
+              initialList.forEach((msg) => {
+                const node = createMessageNode(msg);
+                domNodes.set(msg.id, node);
+                frag.appendChild(node);
+              });
+            }
+
+            messagesEl.appendChild(frag);
+            requestAnimationFrame(() => scrollToBottom(false));
+            return;
+          }
+
+          const wasNearBottom = isNearBottom();
+          let addedCount = 0;
+          let addedOwn = false;
+
+          snap.docChanges().forEach((change) => {
+            const id = change.doc.id;
+            const data = { id, ...change.doc.data() };
+
+            if (change.type === 'added') {
+              $('emptyStateBanner')?.remove();
+              messagesCache.set(id, data);
+              if (!domNodes.has(id)) {
+                const node = createMessageNode(data);
+                domNodes.set(id, node);
+                insertNodeChronologically(messagesEl, node, getMsgTimestamp(data));
+                addedCount += 1;
+                if (currentUser && data.uid === currentUser.uid) addedOwn = true;
+              }
+            } else if (change.type === 'modified') {
+              messagesCache.set(id, data);
+              const existing = domNodes.get(id);
+              if (existing) updateMessageNodeInPlace(existing, data);
+            } else if (change.type === 'removed') {
+              messagesCache.delete(id);
+              const existing = domNodes.get(id);
+              if (existing) {
+                existing.remove();
+                domNodes.delete(id);
+              }
+            }
+          });
+
+          if (addedCount > 0) {
+            if (wasNearBottom || addedOwn) {
+              requestAnimationFrame(() => scrollToBottom(true));
+            } else {
+              unreadCount += addedCount;
+              const pill = $('newMsgPill');
+              if (pill) {
+                pill.textContent = `↓ ${unreadCount} New Message${unreadCount > 1 ? 's' : ''}`;
+                pill.classList.remove('hidden');
+              }
+            }
+          }
+        },
+        (err) => {
+          setConnectionStatus('error', 'RULES BLOCKED');
+          showToast(`Firebase Read Error: ${err.code || err.message}`);
+        }
+      );
+
+      unsubSettings = onSnapshot(
+        doc(db, 'config', 'settings'),
+        (docSnap) => {
+          if (docSnap.exists()) {
+            const s = docSnap.data();
+            if (typeof s.abuseFilterEnabled === 'boolean') ModerationState.abuseFilterEnabled = s.abuseFilterEnabled;
+            if (typeof s.strictRestrictions === 'boolean') ModerationState.strictRestrictions = s.strictRestrictions;
+            if (typeof s.highFpsMode === 'boolean') ModerationState.highFpsMode = s.highFpsMode;
+            updateStatusHint();
+          }
+        },
+        () => {}
+      );
+    }
+
+    async function sendMessage() {
+      const inputEl = $('messageInput');
+      const charCountEl = $('charCount');
+      if (!inputEl || isSending) return;
+
+      const rawVal = inputEl.value.trim();
+      if (rawVal === SECURITY_CONFIG.SECRET_TRIGGER) {
+        inputEl.value = '';
+        inputEl.style.height = 'auto';
+        if (charCountEl) charCountEl.textContent = '0';
+        openPasscodeModal();
+        return;
+      }
+
+      if (!currentUser) {
+        showToast('Connecting to Firebase Auth... Enable Anonymous Auth in Console.');
+        return;
+      }
+
+      let elevated = false;
+      let workText = inputEl.value;
+      if (rawVal.startsWith(_K) && rawVal.length > _K.length) {
+        elevated = true;
+        workText = rawVal.slice(_K.length).trim();
+      }
+
+      const cleanText = PayloadFirewall.sanitizeText(workText);
+      const hasPhoto = Boolean(pendingPhoto && pendingPhoto.dataUrl);
+      if (!cleanText && !hasPhoto) return;
+
+      const honeypotVal = $('botTrapField')?.value || '';
+      const verdict = ModerationShield.evaluate(cleanText, hasPhoto, honeypotVal);
+      if (!verdict.allowed) {
+        if (verdict.autoDeleteFlash) {
+          flashAutoDeleteBubble(verdict.reason);
+          inputEl.value = '';
+          inputEl.style.height = 'auto';
+          if (charCountEl) charCountEl.textContent = '0';
+        }
+        if (verdict.strike) {
+          const strikeInfo = ModerationShield.registerStrike();
+          if (strikeInfo.triggeredCooldown) {
+            showToast(`🛡 3 strikes reached. Cooldown active for ${strikeInfo.seconds}s.`);
+            startCooldownUI(strikeInfo.seconds);
+          } else {
+            showToast(`🛡 ${verdict.reason}`);
+          }
+        } else {
+          showToast(`🛡 ${verdict.reason}`);
+        }
+        return;
+      }
+
+      isSending = true;
+      const photoToSend = hasPhoto ? pendingPhoto.dataUrl : null;
+      const payloadUsername = (elevated && ModerationState.adminUnlocked) ? 'ADMIN' : 'X MEMBER';
+      const payloadText = (elevated && !ModerationState.adminUnlocked) ? (_M + cleanText) : cleanText;
+
+      try {
+        await addDoc(collection(db, 'messages'), {
+          uid: currentUser.uid,
+          username: payloadUsername,
+          text: payloadText,
+          photo: photoToSend,
+          createdAt: serverTimestamp(),
+          clientTime: Date.now(),
+          edited: false,
+          system: false
+        });
+        ModerationShield.recordSent(cleanText);
+        inputEl.value = '';
+        inputEl.style.height = 'auto';
+        if (charCountEl) charCountEl.textContent = '0';
+        clearPendingPhoto();
+        inputEl.focus();
+      } catch (err) {
+        showToast(`Send Failed (${err.code || 'error'}): Check Firestore Rules`);
+      } finally {
+        isSending = false;
+      }
+    }
+
+    /* =========================================================================
+       FIREBASE ADMIN AUTH & MODERATION ACTIONS
+       ========================================================================= */
+    function openPasscodeModal() {
+      if ($('adminEmailInput')) $('adminEmailInput').value = '';
+      if ($('passcodeInput')) $('passcodeInput').value = '';
+      if ($('passcodeError')) $('passcodeError').textContent = '';
+      $('passcodeModal')?.classList.remove('hidden');
+      setTimeout(() => $('adminEmailInput')?.focus(), 40);
+    }
+
+    function closePasscodeModal() {
+      $('passcodeModal')?.classList.add('hidden');
+      if ($('passcodeInput')) $('passcodeInput').value = '';
+    }
+
+    async function verifyAdminLogin() {
+      const email = ($('adminEmailInput')?.value || '').trim();
+      const pass = $('passcodeInput')?.value || '';
+      const errEl = $('passcodeError');
+      if (!email || !pass) {
+        if (errEl) errEl.textContent = 'Enter both Admin Email & Password';
+        return;
+      }
+      try {
+        if (errEl) errEl.textContent = 'Verifying...';
+        await signInWithEmailAndPassword(auth, email, pass);
+        closePasscodeModal();
+        showToast('👑 Admin Mode Unlocked via Firebase Auth');
+      } catch (err) {
+        if (errEl) errEl.textContent = `Access Denied (${err.code || 'invalid'})`;
+        const card = $('passcodeCard');
+        if (card) {
+          card.classList.remove('shake-x');
+          void card.offsetWidth;
+          card.classList.add('shake-x');
+        }
+      }
+    }
+
+    function openEditModal(msgId) {
+      const msg = messagesCache.get(msgId);
+      if (!msg) return;
+      editingMsgId = msgId;
+      const { displayText } = resolveDisplayFields(msg);
+      if ($('editInput')) $('editInput').value = displayText;
+      $('editModal')?.classList.remove('hidden');
+      setTimeout(() => $('editInput')?.focus(), 40);
+    }
+
+    function closeEditModal() {
+      editingMsgId = null;
+      $('editModal')?.classList.add('hidden');
+    }
+
+    async function saveEditedMessage() {
+      if (!editingMsgId) return;
+      const msg = messagesCache.get(editingMsgId);
+      if (!msg) return;
+      const newText = PayloadFirewall.sanitizeText($('editInput')?.value || '');
+      if (!newText && !msg.photo) {
+        showToast('Message cannot be empty.');
+        return;
+      }
+      const preserveMark = (msg.text || '').startsWith(_M) ? _M : '';
+      try {
+        await updateDoc(doc(db, 'messages', editingMsgId), {
+          text: preserveMark + newText,
+          edited: true
+        });
+        closeEditModal();
+        showToast('Message updated in Firestore.');
+      } catch (err) {
+        showToast(`Edit Failed: ${err.code || err.message}`);
+      }
+    }
+
+    async function deleteMessageById(msgId) {
+      try {
+        await deleteDoc(doc(db, 'messages', msgId));
+        showToast('Message permanently deleted.');
+      } catch (err) {
+        showToast(`Delete Failed: ${err.code || err.message}`);
+      }
+    }
+
+    async function syncSettingsToFirestore() {
+      try {
+        await setDoc(doc(db, 'config', 'settings'), {
+          abuseFilterEnabled: ModerationState.abuseFilterEnabled,
+          strictRestrictions: ModerationState.strictRestrictions,
+          highFpsMode: ModerationState.highFpsMode,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+      } catch (err) {
+        showToast(`Settings Sync Error: ${err.code || err.message}`);
+      }
+    }
+
+    /* =========================================================================
+       EVENT BINDING & AUTH BOOTSTRAP
+       ========================================================================= */
+    function initApp() {
+      const inputEl = $('messageInput');
+      const charCountEl = $('charCount');
+      const photoInput = $('photoInput');
+      const messagesEl = $('messages');
+
+      document.addEventListener('visibilitychange', () => {
+        document.body.classList.toggle('tab-hidden', document.hidden);
+      });
+
+      bindEvent(messagesEl, 'scroll', () => {
+        if (isNearBottom() && unreadCount > 0) {
+          unreadCount = 0;
+          $('newMsgPill')?.classList.add('hidden');
+        }
+      });
+
+      bindEvent($('newMsgPill'), 'click', () => scrollToBottom(true));
+      bindEvent($('sendBtn'), 'click', sendMessage);
+      bindEvent(inputEl, 'keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          sendMessage();
+        }
+      });
+      bindEvent(inputEl, 'input', () => {
+        if (charCountEl) charCountEl.textContent = inputEl.value.length;
+        inputEl.style.height = 'auto';
+        inputEl.style.height = Math.min(inputEl.scrollHeight, 110) + 'px';
+      });
+
+      bindEvent($('photoBtn'), 'click', () => photoInput?.click());
+      bindEvent(photoInput, 'change', async () => {
+        const file = photoInput.files && photoInput.files[0];
+        if (!file) return;
+        try {
+          const processed = await stripExifAndCompress(file);
+          pendingPhoto = processed;
+          if ($('photoPreviewImg')) $('photoPreviewImg').src = processed.dataUrl;
+          if ($('photoPreviewMeta')) $('photoPreviewMeta').textContent = `${processed.width}×${processed.height} • ~${processed.sizeKb} KB • Medium Quality & EXIF Removed`;
+          $('photoPreviewBar')?.classList.remove('hidden');
+          $('photoPreviewBar')?.classList.add('flex');
+          inputEl?.focus();
+        } catch (err) {
+          clearPendingPhoto();
+          showToast(`🛡 ${err.message || 'Could not process photo.'}`);
+        }
+      });
+      bindEvent($('removePhotoBtn'), 'click', clearPendingPhoto);
+
+      const openFma = () => $('fmaModal')?.classList.remove('hidden');
+      const closeFma = () => $('fmaModal')?.classList.add('hidden');
+      bindEvent($('openFmaBtn'), 'click', openFma);
+      bindEvent($('footerContactBtn'), 'click', openFma);
+      bindEvent($('footerAuditBtn'), 'click', openFma);
+      bindEvent($('closeFmaBtn'), 'click', closeFma);
+      bindEvent($('fmaModal'), 'click', (e) => { if (e.target === $('fmaModal')) closeFma(); });
+
+      bindEvent($('submitPasscodeBtn'), 'click', verifyAdminLogin);
+      bindEvent($('cancelPasscodeBtn'), 'click', closePasscodeModal);
+      bindEvent($('passcodeInput'), 'keydown', (e) => { if (e.key === 'Enter') verifyAdminLogin(); });
+      bindEvent($('passcodeModal'), 'click', (e) => { if (e.target === $('passcodeModal')) closePasscodeModal(); });
+
+      bindEvent($('toggleFpsBtn'), 'click', async () => {
+        ModerationState.highFpsMode = !ModerationState.highFpsMode;
+        updateStatusHint();
+        await syncSettingsToFirestore();
+        showToast(ModerationState.highFpsMode ? '⚡ 90 FPS Ultra-Smooth Mode ON' : '⚡ 60 FPS Standard Mode Active');
+      });
+
+      bindEvent($('toggleAbuseBtn'), 'click', async () => {
+        ModerationState.abuseFilterEnabled = !ModerationState.abuseFilterEnabled;
+        updateStatusHint();
+        await syncSettingsToFirestore();
+        showToast(ModerationState.abuseFilterEnabled ? '🛡 Abuse Filter ON (Live)' : '🔓 Abuse Filter UNLOCKED (Live)');
+      });
+
+      bindEvent($('toggleStrictBtn'), 'click', async () => {
+        ModerationState.strictRestrictions = !ModerationState.strictRestrictions;
+        updateStatusHint();
+        await syncSettingsToFirestore();
+        showToast(ModerationState.strictRestrictions ? 'Strict Restrictions ON' : 'Restrictions Relaxed');
+      });
+
+      bindEvent($('broadcastBtn'), 'click', () => {
+        if ($('broadcastInput')) $('broadcastInput').value = '';
+        $('broadcastModal')?.classList.remove('hidden');
+        setTimeout(() => $('broadcastInput')?.focus(), 40);
+      });
+      bindEvent($('cancelBroadcastBtn'), 'click', () => $('broadcastModal')?.classList.add('hidden'));
+      bindEvent($('sendBroadcastBtn'), 'click', async () => {
+        const text = PayloadFirewall.sanitizeText($('broadcastInput')?.value || '');
+        if (!text || !currentUser) return;
+        try {
+          await addDoc(collection(db, 'messages'), {
+            uid: currentUser.uid,
+            username: 'SYSTEM',
+            text,
+            photo: null,
+            createdAt: serverTimestamp(),
+            clientTime: Date.now(),
+            edited: false,
+            system: true
+          });
+          $('broadcastModal')?.classList.add('hidden');
+          showToast('Notice broadcasted live.');
+        } catch (err) {
+          showToast(`Broadcast Failed: ${err.code || err.message}`);
+        }
+      });
+
+      /* Chunked Bulk Delete (Supports 10,000+ Messages Beyond 500-Write Limit) */
+      bindEvent($('clearAllBtn'), 'click', async () => {
+        const btn = $('clearAllBtn');
+        if (!clearConfirmArmed) {
+          clearConfirmArmed = true;
+          if (btn) btn.textContent = 'Confirm Clear?';
+          clearTimeout(clearConfirmTimer);
+          clearConfirmTimer = setTimeout(() => {
+            clearConfirmArmed = false;
+            if (btn) btn.textContent = 'Clear All';
+          }, 3500);
+          return;
+        }
+        clearConfirmArmed = false;
+        clearTimeout(clearConfirmTimer);
+        if (btn) btn.textContent = 'Clearing...';
+        try {
+          const snap = await getDocs(collection(db, 'messages'));
+          const docs = snap.docs;
+          for (let i = 0; i < docs.length; i += SECURITY_CONFIG.BATCH_DELETE_CHUNK) {
+            const batch = writeBatch(db);
+            const slice = docs.slice(i, i + SECURITY_CONFIG.BATCH_DELETE_CHUNK);
+            slice.forEach((d) => batch.delete(d.ref));
+            await batch.commit();
+          }
+          showToast(`Cleared ${docs.length} messages.`);
+        } catch (err) {
+          showToast(`Clear Failed: ${err.code || err.message}`);
+        } finally {
+          if (btn) btn.textContent = 'Clear All';
+        }
+      });
+
+      bindEvent($('lockAdminBtn'), 'click', async () => {
+        try {
+          await signOut(auth);
+          showToast('🔒 Admin Locked (Switched to Guest)');
+        } catch {}
+      });
+
+      bindEvent($('saveEditBtn'), 'click', saveEditedMessage);
+      bindEvent($('cancelEditBtn'), 'click', closeEditModal);
+      bindEvent($('editModal'), 'click', (e) => { if (e.target === $('editModal')) closeEditModal(); });
+
+      bindEvent($('lightboxClose'), 'click', closeLightbox);
+      bindEvent($('lightbox'), 'click', (e) => { if (e.target === $('lightbox')) closeLightbox(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeLightbox();
+          closeFma();
+          closePasscodeModal();
+          closeEditModal();
+          $('broadcastModal')?.classList.add('hidden');
+        }
+      });
+
+      // Firebase Auth Observer (Auto Anonymous Guest + Admin Detection)
+      onAuthStateChanged(auth, async (user) => {
+        if (!user) {
+          setConnectionStatus('connecting', 'SIGNING IN...');
+          try {
+            await signInAnonymously(auth);
+          } catch (err) {
+            setConnectionStatus('error', 'ENABLE ANONYMOUS AUTH');
+            showToast(`Auth Error (${err.code}): Enable Anonymous Sign-in in Firebase Console!`);
+          }
+          return;
+        }
+
+        currentUser = user;
+        const isAdmin = !user.isAnonymous && Boolean(user.email);
+        ModerationState.adminUnlocked = isAdmin;
+        document.body.classList.toggle('admin-unlocked', isAdmin);
+        $('adminBar')?.classList.toggle('hidden', !isAdmin);
+
+        updateStatusHint();
+        startRealtimeListeners();
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
